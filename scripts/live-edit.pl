@@ -133,6 +133,7 @@ while( my @events = $watcher->wait_for_events ) {
         }
     }
     if( @queue ) {
+        verbose( "Outdated files:\n\t" . join '\n\t', @queue );
         my @cmd = $maketool, '-f', $makefile;
         if( $chdir ) {
             run_in( $chdir, @cmd, @queue );
