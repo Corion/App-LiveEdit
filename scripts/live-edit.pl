@@ -93,13 +93,13 @@ sub reverse_dependencies( $makefile, $filename ) {
     # and support no macros/variables
     while( <$fh>) {
         next if /^[\t#]/; # comment or command
-        if( /^(\.\w+)\s*(\.\S+)/ ) {
+        if( /^(\.\w+)\s*(\.\S+):/ ) { # simple file extension swap, maybe should also add more dependencies
             my( $dep, $src ) = ($1, $2);
-            if( $filename =~ s/\Q$src\z/$dep/ ) {
+            if( $filename =~ s/\Q$src\E\z/$dep/ ) {
                 next if $seen{ $filename };
                 push @rev_dependencies, $filename;
             }
-        } elsif( /^(%\.\w+)\s*:\s*(\S+)/ ) {
+        } elsif( /^(%\.\w+)\s*:\s*(\S+)/ ) { # ugh, this only captures a single file dep
             my( $dep, $src ) = ($1, $2);
             my $base = make_extract( $src, $filename );
             if( $base ) {
@@ -132,6 +132,7 @@ while( my @events = $watcher->wait_for_events ) {
             }
         }
     }
+
     if( @queue ) {
         verbose( "Outdated files:\n\t" . join '\n\t', @queue );
         my @cmd = $maketool, '-f', $makefile;
