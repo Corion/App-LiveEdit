@@ -127,7 +127,7 @@ while( my @events = $watcher->wait_for_events ) {
     my @queue;
     for my $f (@events) {
         for my $dep (reverse_dependencies( $makefile, $f->path )) {
-            if( ! $seen{ $f }++) {
+            if( ! $seen{ $dep }++) {
                 push @queue, $dep
             }
         }
