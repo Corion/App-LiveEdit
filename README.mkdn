@@ -1,0 +1,6 @@
+
+[![Windows](https://github.com/Corion/App-LiveEdit/workflows/windows/badge.svg)](https://github.com/Corion/App-LiveEdit/actions?query=workflow%3Awindows)
+[![MacOS](https://github.com/Corion/App-LiveEdit/workflows/macos/badge.svg)](https://github.com/Corion/App-LiveEdit/actions?query=workflow%3Amacos)
+[![Linux](https://github.com/Corion/App-LiveEdit/workflows/linux/badge.svg)](https://github.com/Corion/App-LiveEdit/actions?query=workflow%3Alinux)
+
+
